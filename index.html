@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPhone 17 Pro Max – Video Preview</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0f0f0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* iPhone 17 Pro Max screen */
+        .iphone {
+            width: 430px;
+            height: 932px;
+            background: black;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+            position: relative;
+
+            /* TUNE THIS ONE VALUE if needed */
+            --time-top: 564px;
+            /* move up/down */
+        }
+
+        /* Optional notch / island placeholder */
+        .island {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 34px;
+            background: black;
+            border-radius: 20px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Overwrite the "CURRENT DATE & TIME" value line */
+        .timestamp {
+            position: absolute;
+            top: var(--time-top);
+            left: 20px;
+            /* aligns with the ticket’s left date area */
+            width: 240px;
+            /* covers just the date value block */
+            height: 28px;
+            /* covers the numbers line */
+            display: flex;
+            align-items: center;
+
+            z-index: 10;
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+
+            /* Make it look like it's truly replacing that printed line */
+            background: #fff;
+            border-radius: 2px;
+            /* tiny rounding like UI, not a pill */
+            padding-left: 4px;
+
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #4f4f4f;
+            letter-spacing: 0.2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="iphone">
+        <div class="island"></div>
+
+        <!-- LIVE Ontario (Toronto) local time OVERWRITING the existing line -->
+        <div class="timestamp" id="ontarioTime"></div>
+
+        <video src="ScreenRecording_01-07-2026 20-51-49_1.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <script>
+        function updateOntarioTime() {
+            const now = new Date();
+
+            const parts = new Intl.DateTimeFormat("en-US", {
+                timeZone: "America/Toronto",
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }).formatToParts(now);
+
+            const get = (type) => parts.find(p => p.type === type)?.value ?? "";
+
+            // Ensures format: "Jan 7, 2026 08:52:11 PM"
+            const formatted =
+                `${get("month")} ${get("day")}, ${get("year")} ` +
+                `${get("hour")}:${get("minute")}:${get("second")} ${get("dayPeriod").toUpperCase()}`;
+
+            document.getElementById("ontarioTime").textContent = formatted;
+        }
+
+        updateOntarioTime();
+        setInterval(updateOntarioTime, 1000);
+    </script>
+
+</body>
+
+</html>
